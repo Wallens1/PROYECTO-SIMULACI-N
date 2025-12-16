@@ -4,36 +4,89 @@ CSS = """
 <style>
 /* ====== Layout general ====== */
 .block-container {
-  padding-top: 1.0rem;
+  padding-top: 1.5rem;
   padding-bottom: 2rem;
   max-width: 1400px;
 }
 section[data-testid="stSidebar"] .block-container { padding-top: 1rem; }
 
 /* ====== Tipografía ====== */
-h1, h2, h3 { letter-spacing: -0.02em; }
-.mn-muted { opacity: 0.82; }
+body, p, div, span, label, input, textarea, select, li {
+  font-size: 1.25rem !important;
+  line-height: 1.8 !important;
+}
+
+h1 { 
+  font-size: 3.2rem !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem !important;
+}
+
+h2 { 
+  font-size: 2.5rem !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.2rem !important;
+  margin-top: 2rem !important;
+}
+
+h3 { 
+  font-size: 1.9rem !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem !important;
+  margin-top: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+.mn-muted { 
+  opacity: 0.82;
+  font-size: 1.2rem !important;
+}
+
+/* Fórmulas matemáticas más grandes */
+.katex, .katex-display {
+  font-size: 1.3em !important;
+}
+
+.katex-display {
+  margin: 1.5em 0 !important;
+}
+
+/* Listas más espaciadas */
+ul, ol {
+  padding-left: 2rem !important;
+  margin: 1rem 0 !important;
+}
+
+li {
+  margin-bottom: 0.8rem !important;
+}
+
+strong {
+  font-weight: 700 !important;
+}
 
 /* ====== Card principal ====== */
 .mn-card {
   border: 1px solid rgba(255,255,255,0.10);
   background: rgba(255,255,255,0.03);
   border-radius: 18px;
-  padding: 18px 18px 14px 18px;
+  padding: 24px 24px 20px 24px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  margin-bottom: 20px;
 }
 
 /* ====== Badges ====== */
 .mn-badge {
   display: inline-block;
-  padding: 6px 10px;
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 1.0rem !important;
   font-weight: 600;
   border: 1px solid rgba(255,255,255,0.14);
   background: rgba(255,255,255,0.05);
-  margin-right: 6px;
+  margin-right: 8px;
   white-space: nowrap;
+  line-height: 1.4 !important;
 }
 .mn-ok   { border-color: rgba(64, 255, 160, 0.28); background: rgba(64,255,160,0.08); }
 .mn-warn { border-color: rgba(255, 200, 64, 0.28); background: rgba(255,200,64,0.08); }
@@ -44,34 +97,49 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   border: 1px solid rgba(255,255,255,0.10);
   background: rgba(255,255,255,0.03);
   border-radius: 16px;
-  padding: 14px 14px;
+  padding: 18px 18px;
   height: 100%;
 }
-.mn-kpi .label { font-size: 0.85rem; opacity: 0.8; }
-.mn-kpi .value { font-size: 1.25rem; font-weight: 800; margin-top: 6px; }
+.mn-kpi .label { 
+  font-size: 1.05rem !important; 
+  opacity: 0.8;
+  margin-bottom: 8px;
+  line-height: 1.5 !important;
+}
+.mn-kpi .value { 
+  font-size: 1.6rem !important; 
+  font-weight: 800; 
+  margin-top: 8px;
+  line-height: 1.3 !important;
+}
 
 /* ====== Step blocks (paso a paso) ====== */
 .mn-step {
   border: 1px solid rgba(255,255,255,0.10);
   background: rgba(255,255,255,0.03);
   border-radius: 16px;
-  padding: 14px 14px;
-  margin-bottom: 10px;
+  padding: 18px 18px;
+  margin-bottom: 14px;
 }
 .mn-step-title {
   font-weight: 800;
-  font-size: 1.02rem;
-  margin-bottom: 6px;
+  font-size: 1.3rem !important;
+  margin-bottom: 10px;
+  line-height: 1.4 !important;
 }
 .mn-step-sub {
   opacity: 0.86;
-  font-size: 0.92rem;
-  margin-bottom: 8px;
+  font-size: 1.1rem !important;
+  margin-bottom: 12px;
+  line-height: 1.6 !important;
 }
 .mn-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 0.92rem;
+  font-size: 1.05rem !important;
   opacity: 0.95;
+  line-height: 1.7 !important;
+  white-space: pre-wrap;
+  word-wrap: break-word;
 }
 
 /* ====== Dataframe rounding ====== */

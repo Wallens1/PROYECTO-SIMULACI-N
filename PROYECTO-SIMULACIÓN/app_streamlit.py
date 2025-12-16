@@ -475,18 +475,860 @@ with tabs[0]:
     if not show_theory:
         st.info("Activa “Mostrar teoría” en el Panel de Control para visualizar esta sección.")
     else:
-        if method == "Gauss-Seidel (Sistemas lineales)":
-            st.markdown(r"""
-**Objetivo:** resolver \(Ax=b\) usando actualización inmediata.
+        if method == "Bisección (Raíces)":
+            st.markdown("""
+### Objetivo
+Encontrar raíces reales de una función continua $f(x)$ que cumple $f(x)=0$.
 
-\[
-x_i^{(k+1)}=\frac{1}{A_{ii}}\left(b_i-\sum_{j<i}A_{ij}x_j^{(k+1)}-\sum_{j>i}A_{ij}x_j^{(k)}\right)
-\]
+### Base teórica
+**Teorema del Valor Intermedio:** Si $f(x)$ es continua en $[a,b]$ y se cumple que:
 
-**Parada:**
-\[
-\|x^{(k+1)}-x^{(k)}\|_\infty<tol
-\]
+$$f(a) \\cdot f(b) < 0$$
+
+entonces existe al menos una raíz en el intervalo $(a,b)$.
+
+### Procedimiento
+
+**1.** Elegir un intervalo inicial $[a,b]$ que cumpla la condición de cambio de signo.
+
+**2.** Calcular el punto medio del intervalo:
+
+$$c = \\frac{a+b}{2}$$
+
+**3.** Evaluar la función en el punto medio:
+
+- Si $f(c) = 0$, entonces $c$ es la raíz exacta.
+- Si $f(a) \\cdot f(c) < 0$, la raíz está en $[a,c]$.
+- Si $f(c) \\cdot f(b) < 0$, la raíz está en $[c,b]$.
+
+**4.** Repetir el proceso con el nuevo intervalo hasta que se cumpla el criterio de parada:
+
+$$|f(c)| < \\varepsilon \\quad \\text{o} \\quad |b-a| < \\varepsilon$$
+
+donde $\\varepsilon$ es la tolerancia definida.
+
+### Convergencia
+El método tiene **convergencia lineal**, y el error después de $n$ iteraciones está acotado por:
+
+$$\\text{Error}_n \\leq \\frac{b-a}{2^n}$$
+
+### Ejemplo sencillo
+
+Sea la función:
+
+$$f(x) = x^2 - 4$$
+
+Se desea encontrar una raíz en el intervalo $[1,3]$.
+
+**Evaluamos los extremos:**
+- $f(1) = 1^2 - 4 = -3$
+- $f(3) = 3^2 - 4 = 5$
+
+Como $f(1) \\cdot f(3) < 0$, existe una raíz en el intervalo.
+
+**Calculamos el punto medio:**
+
+$$c = \\frac{1+3}{2} = 2$$
+
+**Evaluamos la función:**
+
+$$f(2) = 2^2 - 4 = 0$$
+
+Como $f(2) = 0$, se concluye que la raíz exacta es $x = 2$.
+""")
+        elif method == "Newton-Raphson (Raíces)":
+            st.markdown("""
+### Objetivo
+Encontrar raíces reales de una función, es decir, valores de $x$ tales que:
+
+$$f(x) = 0$$
+
+### Fundamento teórico
+A diferencia del método de bisección, este método se basa en el uso de la **derivada de la función** y en una aproximación lineal de la misma, lo que le permite converger mucho más rápido cuando se cumplen las condiciones adecuadas.
+
+El método consiste en aproximar la función $f(x)$ por la recta tangente en un punto cercano a la raíz. Dado un valor inicial $x_0$, se construye la recta tangente a la curva $y=f(x)$ en ese punto y se calcula el punto donde dicha recta corta al eje $x$. Ese punto de intersección es una mejor aproximación de la raíz.
+
+### Fórmula iterativa
+
+$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$
+
+donde:
+- $x_n$ es la aproximación actual
+- $x_{n+1}$ es la nueva aproximación
+- $f'(x_n)$ es la derivada de la función evaluada en $x_n$
+
+### Procedimiento
+
+**1.** Elegir un valor inicial $x_0$ cercano a la raíz.
+
+**2.** Evaluar la función y su derivada en ese punto.
+
+**3.** Calcular $x_{n+1}$ usando la fórmula anterior.
+
+**4.** Repetir el proceso hasta que se cumpla un criterio de parada:
+
+$$|f(x_n)| < \\varepsilon \\quad \\text{o} \\quad |x_{n+1} - x_n| < \\varepsilon$$
+
+donde $\\varepsilon$ es la tolerancia deseada.
+
+### Convergencia
+El método de Newton-Raphson tiene **convergencia cuadrática** cuando la aproximación inicial es adecuada y la función es suficientemente suave. Esto significa que el número de cifras correctas se duplica aproximadamente en cada iteración.
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Convergencia muy rápida (cuadrática)
+- Pocas iteraciones necesarias
+
+**Desventajas:**
+- Requiere calcular la derivada de la función
+- Puede fallar si $f'(x_n) = 0$ o es muy pequeña
+- No garantiza convergencia si el valor inicial está lejos de la raíz
+
+### Ejemplo sencillo
+
+Sea la función:
+
+$$f(x) = x^2 - 4$$
+
+Su derivada es:
+
+$$f'(x) = 2x$$
+
+Tomamos un valor inicial $x_0 = 3$.
+
+**Primera iteración:**
+
+$$x_1 = 3 - \\frac{f(3)}{f'(3)} = 3 - \\frac{9-4}{6} = 3 - \\frac{5}{6} = 2.1667$$
+
+**Segunda iteración:**
+
+$$x_2 = 2.1667 - \\frac{(2.1667)^2 - 4}{2(2.1667)} \\approx 2.0064$$
+
+**Tercera iteración:**
+
+$$x_3 \\approx 2.0000$$
+
+Por lo tanto, la raíz de la función es $x = 2$.
+
+Este ejemplo muestra cómo el método de Newton-Raphson permite encontrar raíces de forma rápida y eficiente cuando se elige un buen valor inicial.
+""")
+        elif method == "Jacobi (Sistemas lineales)":
+            st.markdown("""
+### Objetivo
+Resolver sistemas de ecuaciones lineales de la forma:
+
+$$Ax = b$$
+
+donde $A$ es una matriz cuadrada de coeficientes, $x$ es el vector de incógnitas y $b$ es el vector de términos independientes.
+
+### Fundamento teórico
+El método de Jacobi es un **método iterativo** especialmente útil cuando los sistemas son grandes y no resulta eficiente aplicar métodos directos como la eliminación de Gauss.
+
+La idea fundamental consiste en **despejar cada ecuación** con respecto a su incógnita principal y luego utilizar valores aproximados de las demás incógnitas obtenidos en la iteración anterior. A diferencia del método de Gauss-Seidel, el método de Jacobi **no actualiza los valores de forma inmediata**, sino que calcula todas las nuevas aproximaciones usando únicamente los valores de la iteración previa.
+
+### Sistema lineal
+
+$$
+\\begin{aligned}
+a_{11}x_1 + a_{12}x_2 + \\cdots + a_{1n}x_n &= b_1 \\\\
+a_{21}x_1 + a_{22}x_2 + \\cdots + a_{2n}x_n &= b_2 \\\\
+&\\vdots \\\\
+a_{n1}x_1 + a_{n2}x_2 + \\cdots + a_{nn}x_n &= b_n
+\\end{aligned}
+$$
+
+Cada ecuación se despeja en términos de su incógnita correspondiente:
+
+$$x_i = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{j=1, j\\neq i}^{n} a_{ij}x_j\\right), \\quad i=1,2,\\ldots,n$$
+
+### Fórmula iterativa
+
+$$x_i^{(k+1)} = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{j=1, j\\neq i}^{n} a_{ij}x_j^{(k)}\\right)$$
+
+donde:
+- $x_i^{(k)}$ es el valor de la incógnita $x_i$ en la iteración $k$
+- $x_i^{(k+1)}$ es el valor actualizado en la siguiente iteración
+
+### Procedimiento
+
+**1.** Elegir un vector inicial $x^{(0)}$, usualmente el vector cero.
+
+**2.** Calcular todas las componentes de $x^{(k+1)}$ a partir de los valores de $x^{(k)}$ usando la fórmula iterativa.
+
+**3.** Comparar el error y repetir el proceso hasta que se cumpla el criterio de parada:
+
+$$\\|x^{(k+1)} - x^{(k)}\\| < \\varepsilon$$
+
+### Condición de convergencia
+Para que el método de Jacobi converja, una condición suficiente es que la matriz $A$ sea **diagonalmente dominante**, es decir:
+
+$$|a_{ii}| > \\sum_{j=1, j\\neq i}^{n} |a_{ij}| \\quad \\text{para todo } i$$
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Fácil de implementar
+- No requiere factorizaciones complejas
+- Permite paralelizar los cálculos (todas las incógnitas se actualizan de manera independiente)
+
+**Desventajas:**
+- Convergencia lenta
+- Puede no converger si la matriz no cumple las condiciones adecuadas
+
+### Ejemplo sencillo
+
+Resolver el sistema:
+
+$$
+\\begin{aligned}
+10x + 2y &= 14 \\\\
+3x + 15y &= 27
+\\end{aligned}
+$$
+
+**Despejamos cada incógnita:**
+
+$$x = \\frac{14 - 2y}{10}$$
+
+$$y = \\frac{27 - 3x}{15}$$
+
+**Vector inicial:** $x^{(0)} = 0, \\, y^{(0)} = 0$
+
+**Primera iteración:**
+
+$$x^{(1)} = \\frac{14 - 2(0)}{10} = 1.4$$
+
+$$y^{(1)} = \\frac{27 - 3(0)}{15} = 1.8$$
+
+**Segunda iteración:**
+
+$$x^{(2)} = \\frac{14 - 2(1.8)}{10} = 1.04$$
+
+$$y^{(2)} = \\frac{27 - 3(1.4)}{15} = 1.52$$
+
+Tras varias iteraciones, los valores convergen a la solución: $x = 1, \\, y = 2$
+""")
+        elif method == "Gauss-Seidel (Sistemas lineales)":
+            st.markdown("""
+### Objetivo
+Resolver sistemas de ecuaciones lineales de la forma:
+
+$$Ax = b$$
+
+donde $A$ es una matriz cuadrada de coeficientes, $x$ es el vector de incógnitas y $b$ es el vector de términos independientes.
+
+### Fundamento teórico
+El método de Gauss-Seidel es un **método iterativo** que se emplea principalmente cuando el sistema es grande o cuando los métodos directos resultan costosos computacionalmente. Se diferencia del método de Jacobi en que **actualiza las incógnitas inmediatamente** dentro de la misma iteración.
+
+La idea fundamental consiste en despejar cada ecuación con respecto a su incógnita principal y utilizar, en cada iteración, los **valores más recientes disponibles**. Es decir, cuando se calcula $x_i^{(k+1)}$, se usan los valores ya actualizados $x_1^{(k+1)}, x_2^{(k+1)}, \\ldots, x_{i-1}^{(k+1)}$, junto con los valores antiguos $x_{i+1}^{(k)}, \\ldots, x_n^{(k)}$.
+
+### Sistema lineal
+
+$$
+\\begin{aligned}
+a_{11}x_1 + a_{12}x_2 + \\cdots + a_{1n}x_n &= b_1 \\\\
+a_{21}x_1 + a_{22}x_2 + \\cdots + a_{2n}x_n &= b_2 \\\\
+&\\vdots \\\\
+a_{n1}x_1 + a_{n2}x_2 + \\cdots + a_{nn}x_n &= b_n
+\\end{aligned}
+$$
+
+### Fórmula iterativa
+
+$$x_i^{(k+1)} = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{j=1}^{i-1} a_{ij}x_j^{(k+1)} - \\sum_{j=i+1}^{n} a_{ij}x_j^{(k)}\\right), \\quad i=1,2,\\ldots,n$$
+
+Donde la primera suma usa valores **ya actualizados** y la segunda suma usa valores de la iteración anterior.
+
+### Procedimiento
+
+**1.** Elegir un vector inicial $x^{(0)}$, usualmente el vector cero.
+
+**2.** Recorrer las ecuaciones una por una actualizando cada incógnita de forma inmediata.
+
+**3.** Repetir el proceso hasta que se cumpla el criterio de parada:
+
+$$\\|x^{(k+1)} - x^{(k)}\\| < \\varepsilon$$
+
+### Condición de convergencia
+El método de Gauss-Seidel converge bajo condiciones similares a Jacobi. Una condición suficiente es que la matriz $A$ sea **diagonalmente dominante**:
+
+$$|a_{ii}| > \\sum_{j=1, j\\neq i}^{n} |a_{ij}| \\quad \\text{para todo } i$$
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Mayor velocidad de convergencia en comparación con Jacobi
+- Simplicidad de implementación
+- Eficiente para sistemas bien condicionados
+
+**Desventajas:**
+- Más difícil de paralelizar (depende de valores actualizados secuencialmente)
+- Puede no converger si la matriz no cumple las condiciones adecuadas
+
+### Comparación con Jacobi
+En la práctica, **Gauss-Seidel suele converger más rápido** que Jacobi debido al uso inmediato de los valores actualizados.
+
+### Ejemplo sencillo
+
+Resolver el sistema:
+
+$$
+\\begin{aligned}
+10x + 2y &= 14 \\\\
+3x + 15y &= 27
+\\end{aligned}
+$$
+
+**Despejamos las incógnitas:**
+
+$$x = \\frac{14 - 2y}{10}$$
+
+$$y = \\frac{27 - 3x}{15}$$
+
+**Vector inicial:** $x^{(0)} = 0, \\, y^{(0)} = 0$
+
+**Primera iteración:**
+
+$$x^{(1)} = \\frac{14 - 2(0)}{10} = 1.4$$
+
+$$y^{(1)} = \\frac{27 - 3(1.4)}{15} = 1.52$$ 
+(nota: se usa $x^{(1)} = 1.4$ recién calculado)
+
+**Segunda iteración:**
+
+$$x^{(2)} = \\frac{14 - 2(1.52)}{10} = 1.096$$
+
+$$y^{(2)} = \\frac{27 - 3(1.096)}{15} = 1.7808$$
+
+Tras varias iteraciones, los valores convergen a la solución exacta: $x = 1, \\, y = 2$
+""")
+        elif method == "Interpolación Lagrange":
+            st.markdown("""
+### Objetivo
+Encontrar un polinomio que pase exactamente por un conjunto dado de puntos.
+
+Dado un conjunto de $n+1$ puntos distintos:
+
+$$(x_0, y_0), (x_1, y_1), \\ldots, (x_n, y_n)$$
+
+existe un **único polinomio** de grado a lo sumo $n$ que satisface:
+
+$$P(x_i) = y_i \\quad \\text{para } i = 0, 1, \\ldots, n$$
+
+### Fundamento teórico
+La idea del método consiste en construir el polinomio interpolante como una **combinación lineal de polinomios base** llamados polinomios de Lagrange. Cada uno de estos polinomios vale 1 en su punto correspondiente y 0 en todos los demás.
+
+### Fórmula del polinomio interpolante
+
+El polinomio interpolante de Lagrange se define como:
+
+$$P(x) = \\sum_{i=0}^{n} y_i L_i(x)$$
+
+donde $L_i(x)$ son los **polinomios base de Lagrange**, definidos por:
+
+$$L_i(x) = \\prod_{\\substack{j=0 \\\\ j \\neq i}}^{n} \\frac{x - x_j}{x_i - x_j}$$
+
+### Propiedades de los polinomios base
+
+Cada polinomio $L_i(x)$ cumple que:
+
+$$L_i(x_i) = 1 \\quad \\text{y} \\quad L_i(x_j) = 0 \\quad \\text{para } j \\neq i$$
+
+lo que garantiza que el polinomio final pase exactamente por todos los puntos dados.
+
+### Procedimiento
+
+**1.** Seleccionar los puntos conocidos $(x_i, y_i)$.
+
+**2.** Construir los polinomios base $L_i(x)$ para cada punto.
+
+**3.** Formar el polinomio interpolante $P(x)$ usando la suma ponderada.
+
+**4.** Si se desea, evaluar el polinomio en un punto específico $x$ para estimar el valor correspondiente de $y$.
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Simplicidad conceptual
+- No requiere resolver sistemas de ecuaciones
+- El polinomio se obtiene directamente a partir de los datos
+
+**Desventajas:**
+- Computacionalmente costoso para un número grande de puntos
+- Añadir un nuevo punto obliga a recalcular todo el polinomio
+- Pueden aparecer oscilaciones importantes (fenómeno de Runge) con muchos puntos o intervalos grandes
+
+### Ejemplo sencillo
+
+Dados los puntos:
+
+$$(1, 2), (2, 3), (3, 5)$$
+
+**Construimos los polinomios base:**
+
+Para $i=0$ (punto $x_0 = 1$):
+
+$$L_0(x) = \\frac{(x-2)(x-3)}{(1-2)(1-3)} = \\frac{(x-2)(x-3)}{2}$$
+
+Para $i=1$ (punto $x_1 = 2$):
+
+$$L_1(x) = \\frac{(x-1)(x-3)}{(2-1)(2-3)} = -(x-1)(x-3)$$
+
+Para $i=2$ (punto $x_2 = 3$):
+
+$$L_2(x) = \\frac{(x-1)(x-2)}{(3-1)(3-2)} = \\frac{(x-1)(x-2)}{2}$$
+
+**El polinomio interpolante es:**
+
+$$P(x) = 2L_0(x) + 3L_1(x) + 5L_2(x)$$
+
+**Si se desea interpolar en $x = 2.5$:**
+
+$$P(2.5) \\approx 3.875$$
+""")
+        elif method == "Interpolación Newton":
+            st.markdown("""
+### Objetivo
+Construir un polinomio que pasa exactamente por un conjunto de puntos dados, de forma similar a la interpolación de Lagrange, pero con una **formulación más eficiente y flexible**, especialmente cuando se agregan nuevos puntos.
+
+Dado un conjunto de $n+1$ puntos distintos:
+
+$$(x_0, y_0), (x_1, y_1), \\ldots, (x_n, y_n)$$
+
+existe un **único polinomio interpolante** de grado a lo sumo $n$ que satisface:
+
+$$P(x_i) = y_i \\quad \\text{para } i = 0, 1, \\ldots, n$$
+
+### Fundamento teórico
+El método de Newton se basa en el uso de **diferencias divididas**, que permiten construir el polinomio de manera incremental.
+
+### Diferencias divididas
+
+Las diferencias divididas se definen de forma recursiva como:
+
+**Orden 0 (valores iniciales):**
+$$f[x_i] = y_i$$
+
+**Orden 1 (primeras diferencias):**
+$$f[x_i, x_{i+1}] = \\frac{f[x_{i+1}] - f[x_i]}{x_{i+1} - x_i}$$
+
+**Orden k (diferencias de orden superior):**
+$$f[x_i, x_{i+1}, \\ldots, x_{i+k}] = \\frac{f[x_{i+1}, \\ldots, x_{i+k}] - f[x_i, \\ldots, x_{i+k-1}]}{x_{i+k} - x_i}$$
+
+### Fórmula del polinomio interpolante
+
+El polinomio interpolante de Newton se expresa como:
+
+$$P(x) = f[x_0] + f[x_0,x_1](x-x_0) + f[x_0,x_1,x_2](x-x_0)(x-x_1) + \\cdots$$
+
+$$+ f[x_0,x_1,\\ldots,x_n](x-x_0)(x-x_1)\\cdots(x-x_{n-1})$$
+
+### Procedimiento
+
+**1.** Construir una tabla de diferencias divididas.
+
+**2.** Calcular los coeficientes $f[x_0], f[x_0,x_1], \\ldots$
+
+**3.** Formar el polinomio utilizando la expresión anterior.
+
+**4.** Si se desea, evaluar el polinomio en un punto específico.
+
+### Ventaja clave
+
+Si se agrega un **nuevo punto**, no es necesario recalcular todo el polinomio, sino únicamente las nuevas diferencias correspondientes. Esto hace que el método de Newton sea más eficiente que Lagrange cuando se trabaja con conjuntos de datos dinámicos.
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Eficiencia computacional
+- Facilidad para evaluar el polinomio
+- Adaptabilidad cuando se incorporan nuevos datos
+- No requiere recalcular todo al agregar puntos
+
+**Desventajas:**
+- Posibles oscilaciones cuando se utilizan muchos puntos (como todos los métodos polinómicos)
+- Dependencia del orden en que se eligen los nodos $x_i$
+
+### Ejemplo sencillo
+
+Dados los puntos:
+
+$$(1, 2), (2, 3), (3, 5)$$
+
+**Construimos la tabla de diferencias divididas:**
+
+**Valores iniciales (orden 0):**
+$$f[x_0] = 2, \\quad f[x_1] = 3, \\quad f[x_2] = 5$$
+
+**Primeras diferencias (orden 1):**
+$$f[x_0, x_1] = \\frac{3-2}{2-1} = 1$$
+
+$$f[x_1, x_2] = \\frac{5-3}{3-2} = 2$$
+
+**Segundas diferencias (orden 2):**
+$$f[x_0, x_1, x_2] = \\frac{2-1}{3-1} = \\frac{1}{2}$$
+
+**El polinomio interpolante de Newton es:**
+
+$$P(x) = 2 + 1(x-1) + \\frac{1}{2}(x-1)(x-2)$$
+
+**Si se desea interpolar en $x = 2.5$:**
+
+$$P(2.5) = 2 + 1(1.5) + \\frac{1}{2}(1.5)(0.5) = 3.875$$
+""")
+        elif method == "Mínimos Cuadrados (Polinomio)":
+            st.markdown("""
+### Objetivo
+**Aproximar** un conjunto de datos experimentales mediante un **polinomio**, cuando no existe un polinomio que pase exactamente por todos los puntos o cuando se desea suavizar el efecto del ruido en los datos.
+
+A diferencia de la interpolación, el método de mínimos cuadrados **no obliga** al polinomio a pasar por todos los puntos, sino que busca el polinomio que **mejor se ajusta** a los datos en promedio.
+
+### Planteamiento del problema
+
+Sea un conjunto de $m$ datos experimentales:
+
+$$(x_1, y_1), (x_2, y_2), \\ldots, (x_m, y_m)$$
+
+Se desea aproximarlos mediante un polinomio de grado $n$ (con $n < m$):
+
+$$P(x) = a_0 + a_1x + a_2x^2 + \\cdots + a_nx^n$$
+
+### Criterio de ajuste
+
+El objetivo es encontrar los coeficientes $a_0, a_1, \\ldots, a_n$ que **minimizan la suma de los cuadrados de los errores** entre los valores observados y los valores aproximados:
+
+$$S = \\sum_{i=1}^{m} \\left(y_i - P(x_i)\\right)^2$$
+
+### Ecuaciones normales
+
+Para minimizar esta expresión, se deriva $S$ con respecto a cada coeficiente $a_j$ y se iguala a cero, lo que conduce a un sistema de ecuaciones lineales conocido como las **ecuaciones normales**:
+
+$$\\sum_{k=0}^{n} a_k \\sum_{i=1}^{m} x_i^{j+k} = \\sum_{i=1}^{m} y_i x_i^{j}, \\quad j = 0,1,\\ldots,n$$
+
+### Forma matricial
+
+Este sistema puede escribirse en forma matricial como:
+
+$$A^TA \\mathbf{a} = A^T \\mathbf{y}$$
+
+donde:
+- $A$ es la matriz de diseño
+- $\\mathbf{a}$ es el vector de coeficientes del polinomio
+- $\\mathbf{y}$ es el vector de valores observados
+
+### Procedimiento
+
+**1.** Elegir el grado del polinomio $n$ (usualmente $n \\ll m$).
+
+**2.** Construir las ecuaciones normales a partir de los datos.
+
+**3.** Resolver el sistema lineal para obtener los coeficientes del polinomio.
+
+**4.** Utilizar el polinomio resultante para aproximar o predecir valores.
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Capacidad para trabajar con datos ruidosos
+- Amplia aplicación en ingeniería y ciencias
+- Proporciona el "mejor" ajuste en el sentido cuadrático
+- Suaviza fluctuaciones en los datos
+
+**Desventajas:**
+- Sensibilidad a valores atípicos (outliers)
+- Un grado polinómico muy alto puede provocar **sobreajuste**
+- Requiere resolver un sistema de ecuaciones lineales
+
+### Diferencia con la interpolación
+
+En **interpolación**, el polinomio pasa exactamente por todos los puntos. En **mínimos cuadrados**, el polinomio **no pasa necesariamente** por ningún punto, pero minimiza el error total.
+
+### Ejemplo sencillo
+
+Dados los datos:
+
+$$(1, 2), \\quad (2, 3), \\quad (3, 5)$$
+
+Se desea ajustar un **polinomio de grado 1** (recta):
+
+$$P(x) = a_0 + a_1x$$
+
+**Las ecuaciones normales para este caso son:**
+
+$$
+\\begin{aligned}
+3a_0 + 6a_1 &= 10 \\\\
+6a_0 + 14a_1 &= 23
+\\end{aligned}
+$$
+
+**Resolviendo el sistema, se obtiene:**
+
+$$a_0 = -\\frac{1}{3}, \\quad a_1 = \\frac{3}{2}$$
+
+**Por lo tanto, el polinomio de mínimos cuadrados es:**
+
+$$P(x) = -\\frac{1}{3} + \\frac{3}{2}x$$
+
+Este polinomio **no pasa exactamente por todos los puntos**, pero representa el **mejor ajuste lineal** a los datos en el sentido de mínimos cuadrados.
+""")
+        elif method == "Diferencias Finitas (BVP 2º orden lineal)":
+            st.markdown("""
+### Objetivo
+Aproximar la solución de ecuaciones diferenciales ordinarias de segundo orden lineales cuando se conocen **condiciones en los extremos del intervalo** (problemas de valor en la frontera).
+
+Este tipo de problemas aparece con frecuencia en transferencia de calor, elasticidad, electrostática y mecánica de fluidos.
+
+### Problema de valor en la frontera (BVP)
+
+Un BVP lineal de segundo orden tiene la forma general:
+
+$$y''(x) + p(x)y'(x) + q(x)y(x) = r(x), \\quad a \\leq x \\leq b$$
+
+con **condiciones de frontera**:
+
+$$y(a) = \\alpha, \\quad y(b) = \\beta$$
+
+### Fundamento teórico
+
+La idea del método de diferencias finitas consiste en:
+
+1. **Discretizar** el intervalo $[a,b]$ en un número finito de puntos
+2. **Reemplazar** las derivadas por aproximaciones algebraicas basadas en diferencias
+
+### Discretización del intervalo
+
+Se divide el intervalo en $n$ subintervalos iguales de longitud:
+
+$$h = \\frac{b-a}{n}$$
+
+y se definen los nodos:
+
+$$x_i = a + ih, \\quad i = 0,1,2,\\ldots,n$$
+
+donde $y_i \\approx y(x_i)$.
+
+### Aproximaciones por diferencias finitas
+
+**Primera derivada (diferencia central):**
+
+$$y'(x_i) \\approx \\frac{y_{i+1} - y_{i-1}}{2h}$$
+
+**Segunda derivada (diferencia central):**
+
+$$y''(x_i) \\approx \\frac{y_{i+1} - 2y_i + y_{i-1}}{h^2}$$
+
+### Sistema de ecuaciones
+
+Sustituyendo estas expresiones en la ecuación diferencial evaluada en cada nodo interior $x_i$, $i=1,2,\\ldots,n-1$:
+
+$$\\frac{y_{i+1} - 2y_i + y_{i-1}}{h^2} + p_i\\frac{y_{i+1} - y_{i-1}}{2h} + q_i y_i = r_i$$
+
+Multiplicando por $h^2$ y reorganizando, resulta:
+
+$$A_i y_{i-1} + B_i y_i + C_i y_{i+1} = D_i$$
+
+donde:
+
+$$
+\\begin{aligned}
+A_i &= 1 - \\frac{h}{2}p_i \\\\
+B_i &= -2 + h^2 q_i \\\\
+C_i &= 1 + \\frac{h}{2}p_i \\\\
+D_i &= h^2 r_i
+\\end{aligned}
+$$
+
+### Condiciones de frontera
+
+Las condiciones de frontera se imponen directamente:
+
+$$y_0 = \\alpha, \\quad y_n = \\beta$$
+
+### Sistema lineal tridiagonal
+
+Esto permite construir un **sistema lineal tridiagonal** con incógnitas $y_1, y_2, \\ldots, y_{n-1}$, que puede resolverse mediante métodos como Gauss-Seidel, Jacobi o eliminación directa para matrices tridiagonales.
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Simplicidad conceptual
+- Facilidad de implementación
+- Aplicabilidad a una amplia variedad de problemas físicos
+
+**Desventajas:**
+- La precisión depende del tamaño del paso $h$ (más nodos = mayor precisión)
+- La formulación puede complicarse para geometrías o condiciones de frontera más complejas
+
+### Ejemplo sencillo
+
+Resolver aproximadamente el problema:
+
+$$y''(x) = -2, \\quad 0 \\leq x \\leq 1$$
+
+con condiciones de frontera:
+
+$$y(0) = 0, \\quad y(1) = 0$$
+
+**Dividimos el intervalo en $n = 4$ subintervalos:**
+
+$$h = \\frac{1-0}{4} = 0.25$$
+
+**Los nodos son:**
+
+$$x_0 = 0, \\; x_1 = 0.25, \\; x_2 = 0.5, \\; x_3 = 0.75, \\; x_4 = 1$$
+
+**Usando la aproximación para la segunda derivada:**
+
+$$\\frac{y_{i+1} - 2y_i + y_{i-1}}{h^2} = -2$$
+
+**Multiplicando por $h^2$:**
+
+$$y_{i-1} - 2y_i + y_{i+1} = -2h^2 = -0.125$$
+
+**Para los nodos interiores se obtiene el sistema:**
+
+$$
+\\begin{aligned}
+-2y_1 + y_2 &= -0.125 \\\\
+y_1 - 2y_2 + y_3 &= -0.125 \\\\
+y_2 - 2y_3 &= -0.125
+\\end{aligned}
+$$
+
+**Resolviendo este sistema, se obtiene:**
+
+$$y_1 = 0.1875, \\quad y_2 = 0.25, \\quad y_3 = 0.1875$$
+
+Estos valores aproximan la solución en los nodos interiores del intervalo.
+""")
+        elif method == "Newton (Sistemas no lineales)":
+            st.markdown("""
+### Objetivo
+Resolver sistemas de ecuaciones no lineales de la forma:
+
+$$
+\\begin{aligned}
+f_1(x_1, x_2, \\ldots, x_n) &= 0 \\\\
+f_2(x_1, x_2, \\ldots, x_n) &= 0 \\\\
+&\\vdots \\\\
+f_n(x_1, x_2, \\ldots, x_n) &= 0
+\\end{aligned}
+$$
+
+o, de manera compacta: $F(x) = 0$
+
+donde $x = (x_1, x_2, \\ldots, x_n)^T$ es el vector de incógnitas y $F = (f_1, f_2, \\ldots, f_n)^T$ es el vector de funciones no lineales.
+
+### Fundamento teórico
+
+El método de Newton para sistemas no lineales es una **extensión del método de Newton-Raphson** aplicado a una sola ecuación. La idea fundamental consiste en **linearizar el sistema** alrededor de una aproximación inicial utilizando una expansión de Taylor de primer orden, y resolver en cada iteración un sistema lineal que corrige la aproximación actual.
+
+### Matriz Jacobiana
+
+Para ello se utiliza la **matriz Jacobiana**, definida como:
+
+$$
+J(x) = \\left[ \\begin{array}{cccc}
+\\frac{\\partial f_1}{\\partial x_1} & \\frac{\\partial f_1}{\\partial x_2} & \\cdots & \\frac{\\partial f_1}{\\partial x_n} \\\\
+\\frac{\\partial f_2}{\\partial x_1} & \\frac{\\partial f_2}{\\partial x_2} & \\cdots & \\frac{\\partial f_2}{\\partial x_n} \\\\
+\\vdots & \\vdots & \\ddots & \\vdots \\\\
+\\frac{\\partial f_n}{\\partial x_1} & \\frac{\\partial f_n}{\\partial x_2} & \\cdots & \\frac{\\partial f_n}{\\partial x_n}
+\\end{array} \\right]
+$$
+
+### Fórmula iterativa
+
+La fórmula iterativa del método de Newton para sistemas no lineales se expresa como:
+
+**1. Resolver el sistema lineal:**
+$$J(x^{(k)}) \\Delta x^{(k)} = -F(x^{(k)})$$
+
+**2. Actualizar la solución:**
+$$x^{(k+1)} = x^{(k)} + \\Delta x^{(k)}$$
+
+Es decir, en cada iteración se resuelve un sistema lineal para obtener el vector de corrección $\\Delta x^{(k)}$, el cual se suma a la aproximación actual.
+
+### Procedimiento
+
+**1.** Elegir un vector inicial $x^{(0)}$ cercano a la solución.
+
+**2.** Evaluar las funciones $F(x^{(k)})$ y la matriz Jacobiana $J(x^{(k)})$ en el punto actual.
+
+**3.** Resolver el sistema lineal $J(x^{(k)}) \\Delta x^{(k)} = -F(x^{(k)})$.
+
+**4.** Actualizar la solución: $x^{(k+1)} = x^{(k)} + \\Delta x^{(k)}$.
+
+**5.** Repetir hasta cumplir un criterio de parada:
+
+$$\\|F(x^{(k)})\\| < \\varepsilon \\quad \\text{o} \\quad \\|x^{(k+1)} - x^{(k)}\\| < \\varepsilon$$
+
+### Convergencia
+
+El método presenta **convergencia cuadrática** cuando:
+- La aproximación inicial es suficientemente buena
+- El Jacobiano es no singular en la solución
+
+### Ventajas y desventajas
+
+**Ventajas:**
+- Convergencia muy rápida (cuadrática) cerca de la solución
+- Generalización natural del método de Newton-Raphson
+
+**Desventajas:**
+- Alto costo computacional por iteración (calcular Jacobiano + resolver sistema lineal)
+- Necesidad de calcular y evaluar derivadas parciales
+- Posibilidad de divergencia si el punto inicial no es adecuado
+- El Jacobiano debe ser no singular
+
+### Ejemplo sencillo
+
+Resolver el sistema no lineal:
+
+$$
+\\begin{aligned}
+f_1(x, y) &= x^2 + y^2 - 4 = 0 \\\\
+f_2(x, y) &= x - y = 0
+\\end{aligned}
+$$
+
+**La matriz Jacobiana es:**
+
+$$
+J(x, y) = \\left[ \\begin{array}{cc}
+2x & 2y \\\\
+1 & -1
+\\end{array} \\right]
+$$
+
+**Tomamos un vector inicial:**
+
+$$x^{(0)} = (1, 1)$$
+
+**Evaluamos:**
+
+$$
+F(1, 1) = \\left[ \\begin{array}{c} -2 \\\\ 0 \\end{array} \\right], \\quad J(1, 1) = \\left[ \\begin{array}{cc} 2 & 2 \\\\ 1 & -1 \\end{array} \\right]
+$$
+
+**Resolvemos el sistema:**
+
+$$
+\\left[ \\begin{array}{cc} 2 & 2 \\\\ 1 & -1 \\end{array} \\right]
+\\left[ \\begin{array}{c} \\Delta x \\\\ \\Delta y \\end{array} \\right]
+= \\left[ \\begin{array}{c} 2 \\\\ 0 \\end{array} \\right]
+$$
+
+lo que da: $\\Delta x = 0.5, \\; \\Delta y = 0.5$
+
+**Actualizamos:**
+
+$$x^{(1)} = 1.5, \\quad y^{(1)} = 1.5$$
+
+Tras pocas iteraciones adicionales, el método converge a la solución:
+
+$$x = y = \\sqrt{2} \\approx 1.414$$
 """)
         else:
             st.info("La teoría específica se muestra en el método cuando corresponde (o puedes ampliarla aquí).")

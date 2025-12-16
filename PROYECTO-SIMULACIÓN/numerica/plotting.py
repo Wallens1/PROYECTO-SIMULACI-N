@@ -66,3 +66,28 @@ def plot_bvp_solution_fig(x, y, title="BVP"):
     ax.grid(True, alpha=0.25)
     fig.tight_layout()
     return fig
+
+
+# Convenience wrappers that create the figure and display it for CLI use.
+def plot_function_root(f: Callable[[float], float], a: float, b: float, root: float, title: str = "Raíz"):
+    fig = plot_function_root_fig(f, a, b, root, title)
+    plt.show()
+    return fig
+
+
+def plot_interpolation(points: List[Tuple[float, float]], poly_func: Callable[[float], float], x_eval=None, title="Interpolación"):
+    fig = plot_interpolation_fig(points, poly_func, x_eval=x_eval, title=title)
+    plt.show()
+    return fig
+
+
+def plot_least_squares(points, poly_func, title="Mínimos Cuadrados"):
+    fig = plot_least_squares_fig(points, poly_func, title=title)
+    plt.show()
+    return fig
+
+
+def plot_bvp_solution(x, y, title="BVP"):
+    fig = plot_bvp_solution_fig(x, y, title=title)
+    plt.show()
+    return fig
