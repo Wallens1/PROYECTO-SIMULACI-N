@@ -1,0 +1,7 @@
+numpy
+sympy
+matplotlib
+streamlit
+
+
+## pip install -r requirements.txt
